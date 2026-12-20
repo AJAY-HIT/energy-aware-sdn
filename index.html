@@ -1,0 +1,19 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Switchboard · Energy-aware SDN</title><link rel="stylesheet" href="style.css">
+<script defer src="topology.js"></script><script defer src="app.js"></script></head>
+<body><header><nav><strong>Switchboard</strong><span>SDN simulation &nbsp; / &nbsp; 6 switches · 10 links</span></nav></header>
+<main><small>Energy-aware software-defined networking</small><h1>Route traffic with fewer active links</h1>
+<p>Adjust the three flows and the maximum delay per path. Compare minimum power with minimum traffic-weighted latency.</p>
+<section><form id="settings">
+<label>A → F (Mbps)<input required type="number" min="0" max="150" value="45"></label>
+<label>A → D (Mbps)<input required type="number" min="0" max="150" value="20"></label>
+<label>C → F (Mbps)<input required type="number" min="0" max="150" value="30"></label>
+<label>Delay limit (ms)<input required type="number" min="1" max="25" value="12"></label>
+<button class="primary">Optimize</button></form><p id="status" role="status"></p></section>
+<div id="results"><div class="stats" id="stats"></div>
+<section><div class="row"><h2>Link utilization</h2><label class="picker">Policy<select id="view"><option value="best">Minimum power</option><option value="fastest">Minimum delay</option></select></label></div>
+<svg id="network" viewBox="0 0 700 355" role="img" aria-label="Six-switch topology with used and available capacity per link"></svg>
+<p class="note">Labels show used / total Mbps. Dashed links are asleep. Amber indicates at least 85% capacity.</p></section>
+<section><h2>Forwarding paths</h2><div class="scroll"><table><thead><tr><th>Demand</th><th>Rate</th><th>Route</th><th>Delay</th></tr></thead><tbody id="routes"></tbody></table></div>
+<p class="note" id="compare"></p></section></div>
+<footer>Offline teaching model. Active links use fixed power, sleeping links use zero. Switch base power and transition costs are excluded.</footer></main></body></html>
