@@ -18,3 +18,7 @@ These are simulated link power values. Over one hour at steady load, 18 W corres
 ## Development
 
 The graph, path search and optimizer are in topology.js. The interface uses plain SVG and DOM APIs in app.js. Run `node --test` with Node 22+ to check path optimality, capacity, infeasibility, empty traffic, cycle avoidance and invalid input.
+
+## Community and license
+
+[How to contribute](CONTRIBUTING.md) · [Report a security concern](SECURITY.md) · [MIT license](LICENSE)
